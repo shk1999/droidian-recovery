@@ -1,0 +1,6 @@
+out/
+work/
+downloads/
+*.img
+*.tmp
+__pycache__/

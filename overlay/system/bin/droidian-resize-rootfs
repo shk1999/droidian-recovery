@@ -1,0 +1,37 @@
+#!/system/bin/sh
+# Resize Droidian rootfs (LVM /dev/mapper/droidian-rootfs or /data/rootfs.img)
+set -e
+
+TARGET_SIZE="$1"
+ROOTFS=""
+
+if [ -b /dev/mapper/droidian-rootfs ]; then
+    ROOTFS="/dev/mapper/droidian-rootfs"
+elif [ -b /dev/droidian/rootfs ]; then
+    ROOTFS="/dev/droidian/rootfs"
+else
+    if ! mountpoint -q /data 2>/dev/null; then
+        mount /data || true
+    fi
+    if [ -f /data/rootfs.img ]; then
+        ROOTFS="/data/rootfs.img"
+    fi
+fi
+
+if [ -z "$ROOTFS" ]; then
+    echo "Error: Could not locate Droidian rootfs (LVM or /data/rootfs.img)." >&2
+    exit 1
+fi
+
+echo "Checking filesystem on $ROOTFS..."
+e2fsck -fy "$ROOTFS" || true
+
+if [ -n "$TARGET_SIZE" ]; then
+    echo "Resizing $ROOTFS to $TARGET_SIZE..."
+    resize2fs -f "$ROOTFS" "$TARGET_SIZE"
+else
+    echo "Resizing $ROOTFS to maximum available size..."
+    resize2fs -f "$ROOTFS"
+fi
+
+echo "Done."

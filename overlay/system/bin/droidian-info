@@ -1,0 +1,17 @@
+#!/system/bin/sh
+# Display Droidian Recovery environment information
+echo "=== Droidian Recovery Info ==="
+echo "Device:   $(getprop ro.product.device) ($(getprop ro.product.model))"
+echo "Slot:     $(getprop ro.boot.slot_suffix)"
+echo "Dynamic:  $(getprop ro.boot.dynamic_partitions)"
+echo "Recovery: $(getprop ro.build.display.id)"
+echo ""
+echo "=== LVM Volumes ==="
+lvm lvs 2>/dev/null || echo "No LVM volumes found"
+echo ""
+echo "=== Data / Rootfs ==="
+if [ -f /data/rootfs.img ]; then
+    ls -lh /data/rootfs.img
+else
+    echo "/data/rootfs.img not mounted or not present"
+fi

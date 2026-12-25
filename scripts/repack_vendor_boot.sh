@@ -29,8 +29,12 @@ if [ ! -d "$AVB_DIR" ]; then
 fi
 
 if [ ! -f "$BASE_VENDOR_BOOT" ]; then
-    echo "Downloading zahedan base vendor_boot.img..."
-    curl -fL --retry 3 "$VENDOR_BOOT_URL" -o "$BASE_VENDOR_BOOT"
+    echo "Checking zahedan base vendor_boot.img..."
+    if ! curl -fL --retry 2 "$VENDOR_BOOT_URL" -o "$BASE_VENDOR_BOOT"; then
+        echo "Note: $VENDOR_BOOT_URL is not published yet; skipping vendor_boot repack."
+        rm -f "$BASE_VENDOR_BOOT"
+        exit 0
+    fi
 fi
 
 UNPACK_DIR="$WORK/vendor_boot_unpacked"

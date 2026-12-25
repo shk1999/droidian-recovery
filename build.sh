@@ -17,8 +17,8 @@ if [ ! -f "$BASE_RAMDISK" ]; then
     curl -fL --retry 3 "$BASE_URL" -o "$BASE_RAMDISK"
 fi
 
-echo "Generating Droidian Recovery branding..."
-python3 "$HERE/scripts/generate_branding.py" "$HERE/overlay/res/images/logo_image.png"
+echo "Generating Droidian Recovery branding and fonts..."
+python3 "$HERE/scripts/generate_branding.py" "$HERE/overlay/res/images"
 
 ROOTFS_DIR="$WORK/ramdisk-recovery"
 rm -rf "$ROOTFS_DIR"

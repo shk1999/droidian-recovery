@@ -7,7 +7,12 @@ OUT="${OUT:-$HERE/out}"
 DOWNLOADS="${DOWNLOADS:-$HERE/downloads}"
 
 VENDOR_BOOT_URL="${VENDOR_BOOT_URL:-https://github.com/shk1999/linux-android-daria-zahedan/releases/latest/download/vendor_boot.img}"
-BASE_VENDOR_BOOT="${BASE_VENDOR_BOOT:-$DOWNLOADS/vendor_boot-zahedan-base.img}"
+PREBUILT_VENDOR_BOOT="$HERE/prebuilt/vendor_boot-zahedan-base.img"
+if [ -f "$PREBUILT_VENDOR_BOOT" ]; then
+    BASE_VENDOR_BOOT="${BASE_VENDOR_BOOT:-$PREBUILT_VENDOR_BOOT}"
+else
+    BASE_VENDOR_BOOT="${BASE_VENDOR_BOOT:-$DOWNLOADS/vendor_boot-zahedan-base.img}"
+fi
 RECOVERY_RAMDISK="${1:-$OUT/ramdisk-recovery-droidian.img}"
 OUT_VENDOR_BOOT="${2:-$OUT/vendor_boot-zahedan-droidian-recovery.img}"
 

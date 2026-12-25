@@ -2,5 +2,6 @@ out/
 work/
 downloads/
 *.img
+!prebuilt/*.img
 *.tmp
 __pycache__/

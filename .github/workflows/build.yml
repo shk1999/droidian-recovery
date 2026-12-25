@@ -15,9 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
+        run: git clone --depth=1 -b "${{ github.ref_name }}" "https://github.com/${{ github.repository }}.git" .
 
       - name: Install build dependencies
         run: |

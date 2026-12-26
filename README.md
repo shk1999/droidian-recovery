@@ -1,4 +1,4 @@
-# Droidian Recovery for quintus/zahedan
+# Droidian Recovery for algiz/zahedan
 
 A **LineageOS-style Recovery** tailored for **Droidian (Halium 16.0)** on **Daria Bond I (`zahedan`) / Volla Phone Quintus (`algiz`)** (MediaTek Dimensity 7050 / `mt6877`, GKI v4).
 
